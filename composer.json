@@ -1,6 +1,6 @@
 {
     "name": "drupal/cms",
-    "version": "2.2.10",
+    "version": "2.3.0",
     "description": "Drupal CMS is a ready-to-use platform built on Drupal core, offering smart defaults to get started quickly and enterprise-grade tools for marketers, designers, and content creators.",
     "type": "project",
     "license": "GPL-2.0-or-later",
@@ -20,15 +20,17 @@
     "require": {
         "composer/composer": "^2.9.8",
         "composer/installers": "^2.3",
-        "drupal/canvas_translate": "@alpha",
-        "drupal/core-composer-scaffold": "^11.4",
-        "drupal/core-project-message": "^11.4",
-        "drupal/core-recipe-unpack": "^11.4",
-        "drupal/core-recommended": "^11.4",
-        "drupal/core-vendor-hardening": "^11.4",
+        "drupal/canvas_translate": "@beta",
+        "drupal/core-composer-scaffold": "^11.5",
+        "drupal/core-project-message": "^11.5",
+        "drupal/core-recipe-unpack": "^11.5",
+        "drupal/core-recommended": "^11.5",
+        "drupal/core-vendor-hardening": "^11.5",
         "drupal/drupal_cms_blank": "^2",
         "drupal/drupal_cms_installer": "^2",
-        "drupal/drupal_cms_starter": "^2"
+        "drupal/drupal_cms_starter": "^2",
+        "drupal/site_template_helper": "^2",
+        "internal/dload": "^1.17"
     },
     "require-dev": {
         "drush/drush": "^13.7"
@@ -62,10 +64,13 @@
                 "web-root": "web/"
             },
             "file-mapping": {
+                ".dockerignore": {
+                    "append": ".gitignore",
+                    "force-append": true
+                },
                 "[web-root]/example.gitignore": false
             },
             "allowed-packages": [
-                "drupal/drupal_cms_blank",
                 "drupal/drupal_cms_site_template_base"
             ]
         },
@@ -95,7 +100,9 @@
     },
     "scripts": {
         "post-update-cmd": [
-            "@php -r \"@unlink('vendor/bin/composer');\""
+            "@php -r \"@unlink('vendor/bin/composer');\"",
+            "dload get --quiet --path=vendor/bin",
+            "@composer drupal:recipe-unpack"
         ],
         "post-install-cmd": [
             "@post-update-cmd"

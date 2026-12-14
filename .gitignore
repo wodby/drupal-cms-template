@@ -1,4 +1,10 @@
-# Dependencies managed by Composer.
+# ###
+# Every pattern below is compatible with .dockerignore, because this file is automatically
+# appended to .dockerignore by the scaffold configuration in `composer.json`.
+# ###
+
+# Dependencies managed by Composer and npm.
+**/node_modules
 /recipes
 /vendor
 /web/core
@@ -8,20 +14,21 @@
 /web/themes/contrib
 
 # macOS
-.DS_Store
-.AppleDouble
-.LSOverride
-._*
-.Spotlight-V100
-.Trashes
+**/.DS_Store
+**/.AppleDouble
+**/.LSOverride
+**/._*
+**/.Spotlight-V100
+**/.Trashes
 
 # Windows
-Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/
+**/Thumbs.db
+**/ehthumbs.db
+**/Desktop.ini
+**/$RECYCLE.BIN/
 
 # Site-specific settings and files.
+.env
 /web/sites/*/settings*.php
 /web/sites/*/services*.yml
 /web/sites/*/files
@@ -37,6 +44,10 @@ $RECYCLE.BIN/
 # Per https://getcomposer.org/doc/articles/authentication-for-private-packages.md#authentication-in-auth-json-per-project,
 # this should never be under version control.
 /auth.json
+
+# The Drupack runtime.
+drupack
+drupack.exe
 
 # Editors
 .idea
